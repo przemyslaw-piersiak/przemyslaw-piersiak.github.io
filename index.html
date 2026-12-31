@@ -1,326 +1,245 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Przemysław Piersiak | Hardware & Software IT Services | System Administration & Infrastructure Support
-    </title>
+    <meta name="author" content="Przemysław Piersiak" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://przemyslaw-piersiak.github.io/" />
-    <meta
-      name="description"
-      content="Administrator systemów i programista z ponad 15-letnim doświadczeniem w środowiskach produkcyjnych. Linux, Windows Server, sieci, bezpieczeństwo IT, MySQL oraz tworzenie i utrzymanie systemów webowych i infrastruktury serwerowej."
-    />
-    <meta
-      name="keywords"
-      content="Przemysław Piersiak, Linux, Windows, SysAdmin, DevOps, PHP developer, Windows Server, Active Directory, MySQL, Postfix, Dovecot, sieci komputerowe, bezpieczeństwo IT, audit security, web development, backend, infrastructure engineer, system administration, recovery systems, automation, AI prompt engineering"
-    />
-    <meta
-      property="og:title"
-      content="Przemysław Piersiak | Hardware & Software IT Services | System Administration & Infrastructure Support"
-    />
-    <meta
-      property="og:description"
-      content="Linux, Windows, PHP, Security, Infrastructure, DevOps & Web Systems"
-    />
+    <title>Przemysław Piersiak | Site Reliability & Infrastructure Engineer | IT Services</title>
+    <meta name="description" content="Inżynier infrastruktury i SRE z ponad 15-letnim doświadczeniem. Linux, Windows, observability, bazy danych, bezpieczeństwo IT oraz niezależne wsparcie IT dla firm i klientów indywidualnych." />
+    <meta name="keywords" content="Przemysław Piersiak, Site Reliability Engineering, SRE, Linux, Windows Server, observability, OpenTelemetry, Grafana, Prometheus, PHP, MySQL, Oracle, bezpieczeństwo IT, administracja serwerami, wsparcie IT" />
+    <meta property="og:title" content="Przemysław Piersiak | Site Reliability & Infrastructure Engineer" />
+    <meta property="og:description" content="Reliability, infrastructure engineering and independent IT services for businesses and individuals." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://przemyslaw-piersiak.github.io" />
-    <link rel="icon" href="favicon.png" />
+    <meta property="og:url" content="https://przemyslaw-piersiak.github.io/" />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#070a12" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#f5f7fb"
-    />
-    <meta name="author" content="Przemysław Piersiak" />
-    <meta
-      name="google-site-verification"
-      content="-rS-cSM_Yamtohw3IVhIzwIMhb6CinHO95345xcv9r4"
-    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb" />
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="css/style.css?v=20261231-v4" />
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script defer src="js/main.js?v=20261231-v4"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESF927GTZG"></script>
-    <link rel="stylesheet" href="css/style.css?v=202606102015" />
-    <script defer src="js/main.js"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-ESF927GTZG");
+    </script>
+    <meta name="google-site-verification" content="-rS-cSM_Yamtohw3IVhIzwIMhb6CinHO95345xcv9r4" />
   </head>
   <body class="dark">
-    <div id="loader">
+    <div id="loader" aria-hidden="true">
       <div class="loader-content">
         <div class="spinner"></div>
-        <div id="loaderStatus" class="loader-status" aria-live="polite">Loading 0%</div>
-        <div class="loader-progress" aria-hidden="true">
-          <div id="loaderProgressFill" class="loader-progress-fill"></div>
-        </div>
+        <div id="loaderStatus" class="loader-status" aria-live="polite">Loading</div>
+        <div class="loader-progress"><div id="loaderProgressFill" class="loader-progress-fill"></div></div>
       </div>
     </div>
 
-    <div class="topbar">
-      <a href="/">
-        <div class="brand">https://przemyslaw-piersiak.github.io</div>
-      </a>
-      <div class="switch">
-        <button id="uiBtn" class="active">UI</button>
-        <button id="cliBtn">CLI</button>
-        <button id="themeBtn">🌙 Theme</button>
-      </div>
-    </div>
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Strona główna">przemyslaw-piersiak.github.io</a>
+      <nav class="switch" aria-label="Ustawienia widoku">
+        <button id="uiBtn" class="active" type="button" aria-pressed="true">UI</button>
+        <button id="cliBtn" type="button" aria-pressed="false">CLI</button>
+        <button id="themeBtn" type="button" aria-label="Zmień motyw">🌙 Dark</button>
+      </nav>
+    </header>
 
-    <div id="cliMode" class="cli hidden">
+    <section id="cliMode" class="cli hidden" aria-label="Interaktywny terminal">
       <div class="cli-window">
-        <div class="cli-output" id="cliOutput">system ready, enter help or command ...</div>
-        <input
-          id="cliInput"
-          placeholder="enter commands..."
-          autocapitalize="none"
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-        />
+        <div class="cli-heading"><span class="terminal-dot"></span><span>pp@infrastructure:~</span></div>
+        <div class="cli-output" id="cliOutput" role="log" aria-live="polite">Session ready. Type <strong>help</strong> to list available commands.</div>
+        <label class="sr-only" for="cliInput">Polecenie terminala</label>
+        <div class="cli-prompt"><span aria-hidden="true">$</span><input id="cliInput" placeholder="type a command..." autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" /></div>
       </div>
-    </div>
+      <p class="cli-note">To interaktywny element prezentacyjny — polecenia nie są wykonywane w systemie operacyjnym.</p>
+    </section>
 
-    <div id="uiMode" class="grid3">
-      <aside class="left">
-        <div class="user">
-        <img
-          src="user-150x150.jpg"
-          class="avatar"
-          alt="Przemysław Piersiak"
-        />
-        <h1>Przemysław Piersiak</h1>
-        </div>
-
-        <div class="user-skills">
-          <div class="panel single-panel skills">
-            <div class="role">
-              IT Engineer / Linux / Windows / Security / DevOps / Hardware / DTP
-            </div>
+    <div id="uiMode">
+      <div class="page-layout">
+        <aside class="profile-panel" aria-label="Profil">
+          <div class="profile-card">
+            <img src="user-150x150.jpg" class="avatar" alt="Portret Przemysława Piersiaka" width="112" height="112" />
+            <h1>Przemysław Piersiak</h1>
+            <p class="profile-role">Site Reliability & Infrastructure Engineer</p>
+            <p class="profile-summary">Linux · Windows · Reliability · Observability · Security</p>
           </div>
-  
-          <div class="panel single-panel skills">
-            <div class="box">
-              Production infrastructure engineer (15+ years). Systems • Backend • Hardware • Incident
-            </div>
-          </div>
-  
-          <div class="panel single-panel skills">
+          <div class="panel">
+            <h2>Obszary pracy</h2>
             <div class="chips">
-              <span>Linux /</span>
-              <span>Windows /</span>
-              <span>PHP /</span>
-              <span>MySQL /</span>
-              <span>Security /</span>
-              <span>Hardware /</span>
+              <span>Linux</span><span>Windows</span><span>SRE</span><span>Observability</span><span>Databases</span><span>PHP</span><span>Security</span>
             </div>
           </div>
-  
-          <div class="graph-wrap skills">
-            <div class="node infra">Infra</div>
-            <div class="node backend">Backend</div>
-            <div class="node security">Security</div>
-            <div class="node incident">Incident</div>
-            <div class="node hardware">Hardware</div>
-            <div class="node dtp">DTP</div>
+          <div class="panel">
+            <h2>Jak pracuję</h2>
+            <ul class="compact-list">
+              <li>Diagnoza oparta na danych</li>
+              <li>Automatyzacja powtarzalnych zadań</li>
+              <li>Monitoring i zapobieganie awariom</li>
+              <li>Dokumentacja i odtwarzalne procedury</li>
+            </ul>
           </div>
-        </div>   
-      </aside>
+          <div class="profile-footnote">15+ lat doświadczenia w IT</div>
+        </aside>
 
-      <main class="center">
-        <section class="block">
-          <div class="panel single-panel about">
-            <div><h2>O mnie</h2></div>
-            <div class="card">
-              Administrator systemów i programista PHP z ponad 15-letnim doświadczeniem w środowiskach produkcyjnych. 
-              Specjalizuję się w projektowaniu, utrzymaniu i optymalizacji infrastruktury IT, 
-              systemów webowych oraz usług krytycznych. SRE & DevOps. 
-              Pracuję zarówno na poziomie systemów operacyjnych, aplikacji i integracji backendowych, 
-              jak również w zakresie serwisu sprzętu komputerowego (hardware), diagnostyki i napraw awarii oraz odzyskiwania danych po uszkodzeniach systemowych i fizycznych. 
-              Oferuję pomoc w doborze serwera i hostingu, migracji stron internetowych, wdrożeniu oraz utrzymaniu środowisk produkcyjnych. 
-              Tworzę strony zarówno w oparciu o autorski framework, jak i sprawdzone rozwiązania, 
-              takie jak Bootstrap, Joomla czy WordPress. Przykładowe realizacje znajdują się w sekcji projekty. 
+        <main id="main-content" class="main-content">
+          <section class="intro section-card">
+            <p class="eyebrow">Infrastructure · Reliability · IT Services</p>
+            <h2>Technologia ma działać. Stabilnie, bezpiecznie i przewidywalnie.</h2>
+            <p class="lead">Łączę doświadczenie w utrzymaniu środowisk produkcyjnych z praktycznym podejściem do administracji, diagnostyki i rozwoju systemów.</p>
+            <p>Od ponad 15 lat pracuję z infrastrukturą IT, systemami Linux i Windows, usługami sieciowymi, bazami danych oraz aplikacjami webowymi. Obecnie rozwijam się zawodowo w obszarze Site Reliability Engineering — niezawodności, obserwowalności i odporności usług. Równolegle świadczę niezależne usługi IT dla firm i klientów indywidualnych.</p>
+            <div class="intro-actions">
+              <a class="button-link primary" href="#it-services">Usługi IT</a>
+              <a class="button-link secondary" href="#professional-profile">Profil zawodowy</a>
             </div>
-          </div>
+          </section>
 
-          <div class="grid">
-            <div class="card">
-              <b>System Administration</b>
-              <ul>
-                <li>Linux (Debian, Ubuntu, CentOS, Gentoo)</li>
-                <li>Windows Server / Active Directory</li>
-                <li>WWW services administration</li>
-                <li>Hardening + system integration</li>
+          <section id="professional-profile" class="content-section">
+            <div class="section-heading">
+              <p class="eyebrow">Professional profile</p>
+              <h2>Doświadczenie zawodowe</h2>
+            </div>
+            <article class="experience-card">
+              <div class="experience-top">
+                <div>
+                  <h3>Site Reliability Engineering</h3>
+                  <p class="muted">ING Hubs Poland · Reliability & Resilience</p>
+                </div>
+                <span class="tag">2025 — obecnie</span>
+              </div>
+              <p>Praca nad niezawodnością i odpornością usług w środowisku bankowym. Zakres obejmuje obserwowalność, monitoring, analizę problemów operacyjnych oraz usprawnianie procesów utrzymaniowych.</p>
+              <ul class="detail-list">
+                <li>Observability: metryki, logi, alertowanie i podejście oparte na Golden Signals.</li>
+                <li>OpenTelemetry Collector oraz integracja telemetrii z usługami i bazami danych.</li>
+                <li>Prometheus i Grafana — monitoring, wizualizacja i sygnalizowanie anomalii.</li>
+                <li>Analiza incydentów, troubleshooting, automatyzacja i dzielenie się wiedzą.</li>
               </ul>
+              <p class="fine-print">Opis przedstawia ogólny zakres kompetencji. Nie zawiera wewnętrznych danych, architektury ani informacji operacyjnych pracodawcy.</p>
+            </article>
+            <article class="experience-card">
+              <div class="experience-top">
+                <div>
+                  <h3>Administracja systemami, infrastruktura i development</h3>
+                  <p class="muted">Doświadczenie produkcyjne · projekty własne i komercyjne</p>
+                </div>
+                <span class="tag">15+ lat</span>
+              </div>
+              <p>Utrzymanie i rozwój serwisów WWW oraz zaplecza serwerowego. Administracja Linux i Windows, PHP, MySQL, sieci, poczta elektroniczna, bezpieczeństwo, optymalizacja wydajności i rozwiązywanie problemów w środowiskach produkcyjnych.</p>
+            </article>
+          </section>
+
+          <section id="it-services" class="content-section services-section">
+            <div class="section-heading">
+              <p class="eyebrow">Independent IT support</p>
+              <h2>Usługi IT dla firm i klientów indywidualnych</h2>
+              <p class="section-intro">Niezależne wsparcie techniczne — od pojedynczego problemu po stałą opiekę nad systemami i infrastrukturą.</p>
             </div>
-
-            <div class="card">
-              <b>Hardware & Physical Repair</b>
-              <ul>
-                <li>PC / laptop diagnostics & repair</li>
-                <li>System recovery after hardware failure</li>
-                <li>BIOS / UEFI / boot repair</li>
-                <li>Data recovery (logical + physical)</li>
-              </ul>
+            <div class="service-grid">
+              <article class="service-card"><span class="service-index">01</span><h3>Administracja serwerami</h3><p>Linux, Windows Server, konfiguracja usług, aktualizacje, hardening, monitoring i diagnostyka.</p></article>
+              <article class="service-card"><span class="service-index">02</span><h3>Strony WWW i systemy webowe</h3><p>Tworzenie i utrzymanie stron, PHP, MySQL, CMS, migracje, optymalizacja i rozwiązywanie problemów.</p></article>
+              <article class="service-card"><span class="service-index">03</span><h3>Infrastruktura i sieci</h3><p>Konfiguracja sieci LAN/Wi-Fi, usług sieciowych, integracja systemów i wsparcie infrastruktury.</p></article>
+              <article class="service-card"><span class="service-index">04</span><h3>Backup i odtwarzanie</h3><p>Konfiguracja kopii zapasowych, weryfikacja odtwarzania, migracje i pomoc po awariach.</p></article>
+              <article class="service-card"><span class="service-index">05</span><h3>Bezpieczeństwo IT</h3><p>Podstawowy przegląd konfiguracji, aktualizacje, utwardzanie systemów i analiza problemów bezpieczeństwa.</p></article>
+              <article class="service-card"><span class="service-index">06</span><h3>Diagnostyka komputerów</h3><p>Diagnostyka sprzętu i systemów, problemy z uruchamianiem, konfiguracja oraz wsparcie użytkowników.</p></article>
             </div>
-
-            <div class="card">
-              <b>Networking & Infrastructure</b>
-              <ul>
-                <li>LAN / WAN / WiFi</li>
-                <li>DHCP / routing / switching</li>
-                <li>Infrastructure design</li>
-              </ul>
+            <div class="contact-strip">
+              <div><h3>Masz problem lub potrzebujesz wsparcia IT?</h3><p>Opisz krótko sytuację — ustalimy zakres i możliwy sposób działania.</p></div>
+              <a class="button-link primary" href="#contact">Skontaktuj się</a>
             </div>
+          </section>
 
-            <div class="card">
-              <b>Backend & Web</b>
-              <ul>
-                <li>PHP / MySQL / JS</li>
-                <li>CMS systems</li>
-                <li>API integrations</li>
-              </ul>
+          <section id="expertise" class="content-section">
+            <div class="section-heading"><p class="eyebrow">Technical skills</p><h2>Kompetencje techniczne</h2></div>
+            <div class="expertise-grid">
+              <article class="skill-card"><h3>Infrastructure & SRE</h3><ul><li>Utrzymanie usług i środowisk produkcyjnych</li><li>Reliability, incident response, troubleshooting</li><li>Monitoring, alerting, Golden Signals</li></ul></article>
+              <article class="skill-card"><h3>Linux & Windows</h3><ul><li>Debian, Ubuntu, CentOS / RHEL family</li><li>Windows Server, Active Directory</li><li>Usługi systemowe, storage, backup</li></ul></article>
+              <article class="skill-card"><h3>Observability</h3><ul><li>OpenTelemetry Collector</li><li>Prometheus, Grafana</li><li>Metryki, logi i alertowanie</li></ul></article>
+              <article class="skill-card"><h3>Databases</h3><ul><li>MySQL / MariaDB</li><li>Oracle Database — administracja i laboratorium</li><li>Backup, restore, query troubleshooting</li></ul></article>
+              <article class="skill-card"><h3>Automation & Containers</h3><ul><li>PowerShell i skrypty administracyjne</li><li>Docker i środowiska lokalne</li><li>Powtarzalne procedury i dokumentacja</li></ul></article>
+              <article class="skill-card"><h3>Security & Networking</h3><ul><li>Hardening i podstawy analizy powłamaniowej</li><li>TCP/IP, LAN/WAN, DHCP, DNS</li><li>Postfix, Dovecot, SMTP, IMAP</li></ul></article>
+              <article class="skill-card"><h3>Backend & Web</h3><ul><li>PHP, JavaScript, HTML, CSS</li><li>MySQL, API i integracje</li><li>WordPress, Joomla, Bootstrap</li></ul></article>
+              <article class="skill-card"><h3>Additional experience</h3><ul><li>Diagnostyka i naprawa sprzętu</li><li>Odzyskiwanie danych</li><li>DTP i przygotowanie publikacji</li></ul></article>
             </div>
+          </section>
 
-            <div class="card">
-              <b>Databases</b>
-              <ul>
-                <li>MySQL optimization</li>
-                <li>Backup / restore / DR</li>
-                <li>Query tuning</li>
-              </ul>
+          <section id="engineering-work" class="content-section">
+            <div class="section-heading"><p class="eyebrow">Hands-on engineering</p><h2>Projekty i laboratoria techniczne</h2><p class="section-intro">Praktyczne środowiska testowe i narzędzia rozwijane poza pracą zawodową. Są prezentowane jako laboratoria, nie jako wdrożenia produkcyjne.</p></div>
+            <div class="project-grid">
+              <article class="project-card"><span class="tag">Linux lab</span><h3>CentOS Stream 10 — instalacja i dual boot</h3><p>Instalacja systemu na fizycznym laptopie w konfiguracji dual boot z Windows, konfiguracja GRUB2 i przygotowanie środowiska do ćwiczeń administracyjnych.</p><span class="project-stack">CentOS Stream · GRUB2 · UEFI · GPT</span></article>
+              <article class="project-card"><span class="tag">Docker lab</span><h3>SQL Viewer</h3><p>Lokalne, tylko do odczytu środowisko do przeglądania zrzutów MySQL/MariaDB, uruchamiane w kontenerach Docker.</p><span class="project-stack">Docker · MariaDB · phpMyAdmin</span></article>
+              <article class="project-card"><span class="tag">Database lab</span><h3>Oracle Database 19c</h3><p>Laboratorium administracyjne obejmujące architekturę CDB/PDB, podstawową administrację i pracę z narzędziami bazodanowymi.</p><span class="project-stack">Oracle 19c · Linux · SQL Developer</span></article>
+              <article class="project-card"><span class="tag">Infrastructure lab</span><h3>Backup, storage i usługi sieciowe</h3><p>Ćwiczenia i udokumentowane procedury dotyczące kopii zapasowych, LVM, udziałów SMB/Samba, PowerShell oraz odtwarzania systemów.</p><span class="project-stack">Linux · Windows · LVM · SMB · PowerShell</span></article>
             </div>
+          </section>
 
-            <div class="card">
-              <b>Email Systems</b>
-              <ul>
-                <li>Postfix / Dovecot</li>
-                <li>SMTP / IMAP / POP3</li>
-                <li>Mail troubleshooting</li>
-              </ul>
+          <section id="portfolio" class="content-section">
+            <div class="section-heading"><p class="eyebrow">Selected work</p><h2>Wybrane projekty WWW</h2><p class="section-intro">Wybrane serwisy z portfolio. Zakres mojego udziału był różny w zależności od projektu.</p></div>
+            <div class="portfolio-grid">
+              <a class="portfolio-link" href="https://nettg.pl" target="_blank" rel="noopener noreferrer">nettg.pl <span>↗</span></a>
+              <a class="portfolio-link" href="https://wpr.pl" target="_blank" rel="noopener noreferrer">wpr.pl <span>↗</span></a>
+              <a class="portfolio-link" href="https://solidarnosckatowice.pl" target="_blank" rel="noopener noreferrer">solidarnosckatowice.pl <span>↗</span></a>
+              <a class="portfolio-link" href="https://energiapress.pl" target="_blank" rel="noopener noreferrer">energiapress.pl <span>↗</span></a>
+              <a class="portfolio-link" href="https://wydawnictwo-gospodarcze.pl" target="_blank" rel="noopener noreferrer">wydawnictwo-gospodarcze.pl <span>↗</span></a>
+              <a class="portfolio-link" href="https://remiza-pawlowice.com.pl" target="_blank" rel="noopener noreferrer">remiza-pawlowice.com.pl <span>↗</span></a>
+              <a class="portfolio-link" href="https://shorestudio.pl" target="_blank" rel="noopener noreferrer">shorestudio.pl <span>↗</span></a>
+              <a class="portfolio-link" href="https://bartlomiejszopa.com" target="_blank" rel="noopener noreferrer">bartlomiejszopa.com <span>↗</span></a>
             </div>
+          </section>
 
-            <div class="card">
-              <b>Security</b>
-              <ul>
-                <li>Audits</li>
-                <li>Forensics</li>
-                <li>Incident response</li>
-              </ul>
+          <section id="knowledge-base" class="content-section knowledge-card">
+            <div class="section-heading"><p class="eyebrow">Technical notes</p><h2>Knowledge base & runbooks</h2></div>
+            <p>Dokumentuję rozwiązania, które samodzielnie wdrożyłem, przetestowałem i chcę móc odtworzyć bez polegania na pamięci. Tematy obejmują administrację Linux i Windows, recovery, storage, bazy danych, sieci, backup oraz automatyzację.</p>
+            <p class="muted">Publiczny profil GitHub: <a href="https://github.com/przemyslaw-piersiak" target="_blank" rel="noopener noreferrer">github.com/przemyslaw-piersiak ↗</a></p>
+          </section>
+
+          <section id="training" class="content-section">
+            <div class="section-heading"><p class="eyebrow">Continuous learning</p><h2>Szkolenia i rozwój</h2><p class="section-intro">Zestawienie obejmuje certyfikację, kursy online i szkolenia specjalistyczne — nie wszystkie pozycje są formalnymi certyfikatami.</p></div>
+            <div class="training-grid">
+              <article class="training-card"><span class="training-year">2026</span><div><h3>AI Literacy Certification</h3><p>Odpowiedzialne korzystanie ze sztucznej inteligencji.</p></div><span class="tag">Certification</span></article>
+              <article class="training-card"><span class="training-year">2026</span><div><h3>Complete Oracle Database Administration</h3><p>Udemy · administracja Oracle Database.</p></div><span class="tag">Course</span></article>
+              <article class="training-card"><span class="training-year">2026</span><div><h3>Site Reliability Engineering Principles</h3><p>Udemy · zasady i praktyki SRE.</p></div><span class="tag">Course</span></article>
+              <article class="training-card"><span class="training-year">2026</span><div><h3>Linux Logical Volume Manager</h3><p>Udemy · zarządzanie LVM.</p></div><span class="tag">Course</span></article>
+              <article class="training-card"><span class="training-year">2025</span><div><h3>AI / LLM Engineering</h3><p>SECURITUM · prompt engineering, analiza danych, generowanie grafik i workflow automatyzacji.</p></div><span class="tag">Training</span></article>
+              <article class="training-card"><span class="training-year">2024</span><div><h3>Hackowanie sieci na żywo</h3><p>SECURITUM · symulacja ataków i zabezpieczenia infrastruktury.</p></div><span class="tag">Training</span></article>
+              <article class="training-card"><span class="training-year">2024</span><div><h3>Analiza powłamaniowa w Linuksie</h3><p>SECURITUM · zabezpieczenie materiałów i monitoring ruchu sieciowego.</p></div><span class="tag">Training</span></article>
+              <article class="training-card"><span class="training-year">2023</span><div><h3>Wprowadzenie do bezpieczeństwa Active Directory</h3><p>Podstawy AD w organizacji i baseline.</p></div><span class="tag">Training</span></article>
             </div>
+          </section>
 
-            <div class="card">
-              <b>DTP / Publishing</b>
-              <ul>
-                <li>Adobe / Corel / QuarkXPress</li>
-                <li>Print production pipeline</li>
-              </ul>
-            </div>
-          </div>
-
-          
-          <div class="grid projects">
-            <h2>Projekty</h2>
-            <a class="card single-panel link-card" href="https://nettg.pl" target="_blank">
-              nettg.pl
-            </a>
-            <a class="card single-panel link-card" href="https://wpr.pl" target="_blank">
-              wpr.pl
-            </a>
-            <a
-              class="card single-panel link-card"
-              href="https://solidarnosckatowice.pl"
-              target="_blank"
-            >
-              solidarnosckatowice.pl
-            </a>
-            <a class="card single-panel link-card" href="https://energiapress.pl" target="_blank">
-              energiapress.pl
-            </a>
-            <a
-              class="card single-panel link-card"
-              href="https://wydawnictwo-gospodarcze.pl"
-              target="_blank"
-            >
-              wydawnictwo-gospodarcze.pl
-            </a>
-            <a
-              class="card single-panel link-card"
-              href="https://remiza-pawlowice.com.pl"
-              target="_blank"
-            >
-              remiza-pawlowice.com.pl
-            </a>
-            <a class="card single-panel link-card" href="https://shorestudio.pl" target="_blank">
-              shorestudio.pl
-            </a>
-            <a class="card single-panel link-card" href="https://bartlomiejszopa.com" target="_blank">
-              bartlomiejszopa.com
-            </a>
-          </div>
-
-          <div class="contact">
-            <h2>Kontakt</h2>
+          <section id="contact" class="content-section contact-section">
+            <div class="section-heading"><p class="eyebrow">Get in touch</p><h2>Kontakt</h2><p class="section-intro">Napisz, z jakim zagadnieniem potrzebujesz pomocy. Wrócę z informacją o możliwym zakresie wsparcia.</p></div>
             <div class="accordion">
-              <button id="formToggle">Otwórz formularz kontaktowy</button>
+              <button id="formToggle" type="button" aria-expanded="false" aria-controls="formWrap">Otwórz formularz kontaktowy</button>
               <div id="formWrap" class="hidden">
-                <iframe
-                  title="Formularz kontaktowy"
-                  loading="lazy"
-                  data-src="https://docs.google.com/forms/d/e/1FAIpQLSdrEGxrdCG2SMNDslkPVChZ215JplKWMx3QE13K4jHWVsRcbw/viewform?embedded=true"
-                ></iframe>
+                <iframe title="Formularz kontaktowy" loading="lazy" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdrEGxrdCG2SMNDslkPVChZ215JplKWMx3QE13K4jHWVsRcbw/viewform?embedded=true"></iframe>
               </div>
             </div>
-          </div>  
-        </section>
-      </main>
+          </section>
+        </main>
 
-      <aside class="right">
-        <h3>Certyfikaty & szkolenia</h3>
-        <div class="card">
-          <b>2026</b><br />
-          AI Literacy Certification<br />
-          (Odpowiedzialne korzystanie ze sztucznej inteligencji)
-        </div>
-        <div class="card">
-          <b>2026</b><br />
-          Oracle - Udemy<br />
-          (Complete Oracle Database Administration)
-        </div>
-        <div class="card">
-          <b>2026</b><br />
-          SRE - Udemy<br />
-          (Site Reliability Engineering Principles)
-        </div>
-        <div class="card">
-          <b>2026</b><br />
-          LVM management - Udemy<br />
-          (Linux Logical Volume Manager)
-        </div>
-        <div class="card">
-          <b>2025</b><br />
-          AI / LLM Engineering - SECURITUM<br />
-          (Prompt engineering, analiza danych, generowanie grafik, workflow automatyzacji)
-        </div>
-        <div class="card">
-          <b>2024</b><br />
-          Hackowanie sieci na żywo - SECURITUM<br />
-          (Symulacja ataków + zabezpieczenia infrastruktury)
-        </div>
-        <div class="card">
-          <b>2024</b><br />
-          Analiza powłamaniowa w Linuksie - SECURITUM<br />
-          (Zabezpieczenie materiałów, monitoring ruchu sieciowego)
-        </div>
-        <div class="card">
-          <b>2023</b><br />
-          Wprowadzenie do bezpieczeństwa Active Directory<br />
-          (AD w organizacji, podstawy, baseline)
-        </div>
-      </aside>
+        <aside class="right-panel" aria-label="Dodatkowe informacje">
+          <div class="panel">
+            <h2>Profil w skrócie</h2>
+            <div class="stat"><strong>15+</strong><span>lat w IT</span></div>
+            <div class="stat"><strong>2</strong><span>perspektywy: SRE i usługi IT</span></div>
+            <div class="stat"><strong>∞</strong><span>dociekliwość w diagnozowaniu problemów</span></div>
+          </div>
+          <div class="panel">
+            <h2>Technologie</h2>
+            <ul class="compact-list"><li>Linux / RHEL family</li><li>Windows Server</li><li>OpenTelemetry</li><li>Prometheus / Grafana</li><li>MySQL / Oracle</li><li>PHP / Docker</li></ul>
+          </div>
+          <div class="panel side-note">
+            <h2>Poza pracą</h2>
+            <p>Rozwijam własne laboratorium, testuję rozwiązania i zamieniam zdobyte doświadczenia w praktyczne, odtwarzalne instrukcje.</p>
+          </div>
+        </aside>
+      </div>
     </div>
 
-    <footer>
-      <div class="copy">© 2026 Przemysław Piersiak</div>
-    </footer>
-
-    <button id="scrollTopBtn">↑</button>
+    <footer class="site-footer"><span>© 2026 Przemysław Piersiak</span><a href="#main-content">Wróć na górę ↑</a></footer>
+    <button id="scrollTopBtn" type="button" aria-label="Przewiń na górę">↑</button>
   </body>
 </html>
