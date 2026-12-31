@@ -1,4 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {\n  document.documentElement.classList.add("app-ready");
+document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.classList.add("app-ready");
   const uiButton = document.getElementById("uiBtn");
   const cliButton = document.getElementById("cliBtn");
   const themeButton = document.getElementById("themeBtn");
