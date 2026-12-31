@@ -146,5 +146,5 @@ html.no-js #loader { display: none; }
 }
 
 /* Fail-safe: the decorative loader cannot permanently block content if app JS fails. */
-html.js #loader { animation: loader-failsafe 2.2s forwards; }
+html.js:not(.app-ready) #loader { animation: loader-failsafe 2.2s forwards; }
 @keyframes loader-failsafe { 0%, 78% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
